@@ -1,0 +1,23 @@
+- name: Collaborator Placeholder One
+  position: Collaborator
+  role: Field site and geochemistry collaboration
+  background: "TODO: Add collaboration area, expertise, and connection to AQUA."
+  education1: "TODO: Degree, institution, year"
+  education2: "TODO: Degree, institution, year"
+  email: "TODO: email@example.edu"
+  photo:
+  links:
+    - label: Profile
+      url: "#"
+
+- name: Collaborator Placeholder Two
+  position: Collaborator
+  role: Modelling and planetary context collaboration
+  background: "TODO: Add collaboration area, expertise, and connection to AQUA."
+  education1: "TODO: Degree, institution, year"
+  education2: "TODO: Degree, institution, year"
+  email: "TODO: email@example.edu"
+  photo:
+  links:
+    - label: Profile
+      url: "#"

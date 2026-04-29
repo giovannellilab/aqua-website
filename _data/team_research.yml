@@ -1,0 +1,23 @@
+- name: Research Team Placeholder One
+  position: Postdoctoral Researcher
+  role: Hydrogen oxidation and geochemical gradients
+  background: "TODO: Add research background, methods, field/lab/model role, and AQUA contribution."
+  education1: "TODO: PhD, institution, year"
+  education2: "TODO: MSc or equivalent, institution, year"
+  email: "TODO: email@example.edu"
+  photo:
+  links:
+    - label: Profile
+      url: "#"
+
+- name: Research Team Placeholder Two
+  position: PhD Researcher
+  role: Microbial metabolism and planetary water budgets
+  background: "TODO: Add research background, methods, field/lab/model role, and AQUA contribution."
+  education1: "TODO: MSc or equivalent, institution, year"
+  education2: "TODO: BSc or equivalent, institution, year"
+  email: "TODO: email@example.edu"
+  photo:
+  links:
+    - label: Profile
+      url: "#"

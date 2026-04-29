@@ -1,7 +1,7 @@
 ---
 layout: default
-title: Fieldwork
-permalink: /fieldwork/
+title: Expeditions
+permalink: /expeditions/
 description: Fieldwork updates and sites for AQUA.
 ---
 
@@ -15,20 +15,22 @@ description: Fieldwork updates and sites for AQUA.
   </p>
 </section>
 
+<section class="field-sites" aria-labelledby="field-sites-title">
+  <p class="eyebrow">Field Sites</p>
+  <h2 id="field-sites-title">Field Sites</h2>
+  <h3>Global Expedition Map</h3>
+  <p>
+    Principal AQUA expedition locations. Coordinates and site descriptions are
+    TODO placeholders until field plans, permits, collaborators, and site
+    rationales are confirmed.
+  </p>
+  {% include global-expedition-map.html %}
+</section>
+
 <section class="timeline">
-  <article>
-    <span>TODO</span>
-    <h2>Field sites</h2>
-    <p>Add confirmed field locations, site rationale, permits, collaborators, and environmental context.</p>
-  </article>
   <article>
     <span>TODO</span>
     <h2>Sampling campaigns</h2>
     <p>Add campaign dates, sampling strategy, measured gases, geochemistry, and microbial analyses.</p>
-  </article>
-  <article>
-    <span>TODO</span>
-    <h2>Field notes</h2>
-    <p>Add short dispatches, photographs, protocols, and what went wrong because fieldwork is honest like that.</p>
   </article>
 </section>

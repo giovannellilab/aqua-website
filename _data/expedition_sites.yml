@@ -1,0 +1,53 @@
+- name: Italy
+  region: Mediterranean field systems
+  country: Italy
+  latitude: 42.5
+  longitude: 12.5
+  summary: "TODO placeholder: candidate AQUA expedition region; coordinates are approximate."
+  status: Placeholder
+  url:
+
+- name: Canadian Arctic
+  region: High-latitude analog environments
+  country: Canada
+  latitude: 74.0
+  longitude: -95.0
+  summary: "TODO placeholder: candidate AQUA expedition region; coordinates are approximate."
+  status: Placeholder
+  url:
+
+- name: Brazil
+  region: Tropical field systems
+  country: Brazil
+  latitude: -10.0
+  longitude: -55.0
+  summary: "TODO placeholder: candidate AQUA expedition region; coordinates are approximate."
+  status: Placeholder
+  url:
+
+- name: Namibia
+  region: Arid analog environments
+  country: Namibia
+  latitude: -22.0
+  longitude: 17.0
+  summary: "TODO placeholder: candidate AQUA expedition region; coordinates are approximate."
+  status: Placeholder
+  url:
+
+- name: Continental Australia
+  region: Continental interior analog environments
+  country: Australia
+  latitude: -25.0
+  longitude: 134.0
+  summary: "TODO placeholder: candidate AQUA expedition region; coordinates are approximate."
+  status: Placeholder
+  url:
+
+- name: Kamchatka
+  region: Volcanic and geothermal systems
+  country: Russia
+  latitude: 56.0
+  longitude: 160.0
+  summary: "TODO placeholder: candidate AQUA expedition region; coordinates are approximate."
+  status: Placeholder
+  url:

@@ -1,0 +1,47 @@
+{% assign sites = site.data.expedition_sites %}
+
+<div class="expedition-map">
+  <div class="expedition-map__frame">
+    <svg class="expedition-map__world" viewBox="0 0 1000 500" role="img" aria-label="Simplified world map with placeholder AQUA expedition locations" focusable="false">
+      <rect class="expedition-map__ocean" width="1000" height="500"></rect>
+      <path class="expedition-map__graticule" d="M0 250H1000M500 0V500M250 0V500M750 0V500M0 125H1000M0 375H1000"></path>
+      <path class="expedition-map__land" d="M126 109 194 74 271 95 334 139 352 195 307 244 232 251 167 226 120 178Z"></path>
+      <path class="expedition-map__land" d="M256 256 317 286 345 352 318 438 265 407 228 331Z"></path>
+      <path class="expedition-map__land" d="M433 108 522 74 617 113 642 178 587 223 502 207 424 157Z"></path>
+      <path class="expedition-map__land" d="M502 229 573 253 610 321 581 405 526 367 493 292Z"></path>
+      <path class="expedition-map__land" d="M610 122 724 79 865 123 918 190 849 244 714 220 600 166Z"></path>
+      <path class="expedition-map__land" d="M720 304 805 284 887 333 856 405 759 387Z"></path>
+      <path class="expedition-map__land" d="M392 334 451 350 465 388 430 410 388 376Z"></path>
+      <path class="expedition-map__land" d="M865 237 907 244 921 270 884 281Z"></path>
+    </svg>
+
+    {% for site in sites %}
+      {% assign x = site.longitude | plus: 180 | times: 100 | divided_by: 360 %}
+      {% assign y = 90 | minus: site.latitude | times: 100 | divided_by: 180 %}
+      <div class="expedition-map__marker-wrap" style="--x: {{ x }}%; --y: {{ y }}%;">
+        {% if site.url %}
+          <a class="expedition-map__marker" href="{{ site.url | relative_url }}" aria-label="{{ site.name }}, {{ site.region }}, {{ site.country }}"></a>
+        {% else %}
+          <button class="expedition-map__marker" type="button" aria-label="{{ site.name }}, {{ site.region }}, {{ site.country }}"></button>
+        {% endif %}
+          <span class="expedition-map__tooltip">
+            <strong>{{ site.name }}</strong>
+            <span>{{ site.region }}, {{ site.country }}</span>
+            <span>{{ site.summary }}</span>
+            <em>{{ site.status }}</em>
+          </span>
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="expedition-map__site-list" aria-label="Expedition site list">
+    {% for site in sites %}
+      <article class="expedition-map__site">
+        <h3>{{ site.name }}</h3>
+        <p class="dispatch-meta">{{ site.region }}, {{ site.country }}</p>
+        <p>{{ site.summary }}</p>
+        <p><strong>{{ site.status }}</strong></p>
+      </article>
+    {% endfor %}
+  </div>
+</div>

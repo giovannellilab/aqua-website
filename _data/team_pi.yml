@@ -1,0 +1,13 @@
+- name: Principal Investigator Placeholder
+  position: Principal Investigator
+  role: Project lead for AQUA
+  background: "TODO: Add PI background in planetary science, microbiology, geochemistry, modelling, or related fields."
+  education1: "TODO: Degree, institution, year"
+  education2: "TODO: Degree, institution, year"
+  email: "TODO: email@example.edu"
+  photo:
+  links:
+    - label: Profile
+      url: "#"
+    - label: ORCID
+      url: "#"

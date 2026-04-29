@@ -1,0 +1,32 @@
+{% assign dispatch = include.dispatch %}
+{% assign compact_class = "" %}
+{% if include.compact %}
+  {% assign compact_class = " dispatch-card--compact" %}
+{% endif %}
+
+{% if dispatch.full_feature %}
+  <a class="dispatch-card{{ compact_class }} interactive-panel" href="{{ dispatch.url | relative_url }}">
+{% else %}
+  <article class="dispatch-card{{ compact_class }}">
+{% endif %}
+    {% if dispatch.image and dispatch.image != "" %}
+      <div class="dispatch-card__image" style="background-image: url('{{ dispatch.image | relative_url }}');"></div>
+    {% endif %}
+    <p class="dispatch-meta">
+      <time datetime="{{ dispatch.date | date_to_xmlschema }}">{{ dispatch.date | date: "%-d %b %Y" }}</time>
+      <span>{{ dispatch.category }}</span>
+    </p>
+    <h2>{{ dispatch.title }}</h2>
+    <p>{{ dispatch.summary }}</p>
+    {% if dispatch.tags %}
+      <p class="dispatch-tags" aria-label="Dispatch tags">
+        {% for tag in dispatch.tags %}
+          <span>{{ tag }}</span>
+        {% endfor %}
+      </p>
+    {% endif %}
+{% if dispatch.full_feature %}
+  </a>
+{% else %}
+  </article>
+{% endif %}

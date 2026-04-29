@@ -1,0 +1,55 @@
+{% assign member = include.member %}
+{% assign variant_class = "" %}
+{% if include.variant == "pi" %}
+  {% assign variant_class = " team-profile--pi" %}
+{% endif %}
+
+<article class="team-profile{{ variant_class }}">
+  <div class="team-profile__photo">
+    {% if member.photo %}
+      <img class="team-profile__image" src="{{ member.photo | relative_url }}" alt="{{ member.name }}">
+    {% else %}
+      <div class="team-profile__image team-profile__placeholder" role="img" aria-label="Placeholder portrait for {{ member.name }}">
+        <span>{{ member.name | slice: 0 }}</span>
+      </div>
+    {% endif %}
+  </div>
+  <div class="team-profile__body">
+    <p class="eyebrow">{{ member.position }}</p>
+    <h3>{{ member.name }}</h3>
+    {% if member.role %}
+      <p class="team-profile__meta">{{ member.role }}</p>
+    {% endif %}
+    {% if member.background %}
+      <p>{{ member.background }}</p>
+    {% endif %}
+    {% if member.education1 or member.education2 %}
+      <dl class="team-profile__meta">
+        {% if member.education1 %}
+          <div>
+            <dt>Education</dt>
+            <dd>{{ member.education1 }}</dd>
+          </div>
+        {% endif %}
+        {% if member.education2 %}
+          <div>
+            <dt>Education</dt>
+            <dd>{{ member.education2 }}</dd>
+          </div>
+        {% endif %}
+      </dl>
+    {% endif %}
+    {% if member.email %}
+      <p class="team-profile__meta">
+        <a href="mailto:{{ member.email }}">{{ member.email }}</a>
+      </p>
+    {% endif %}
+    {% if member.links %}
+      <p class="team-profile__links">
+        {% for link in member.links %}
+          <a href="{{ link.url }}">{{ link.label }}</a>
+        {% endfor %}
+      </p>
+    {% endif %}
+  </div>
+</article>
