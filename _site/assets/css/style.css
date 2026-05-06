@@ -1,3 +1,4 @@
+/* Variables/base */
 :root {
   --ink: #050606;
   --night: #081011;
@@ -77,6 +78,7 @@ img {
   color: var(--ink);
 }
 
+/* Layout/header/footer */
 .site-header,
 .site-footer,
 main {
@@ -186,6 +188,7 @@ main {
   box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.72);
 }
 
+/* Generic typography */
 h1,
 h2,
 h3 {
@@ -223,6 +226,7 @@ p {
   text-transform: uppercase;
 }
 
+/* Hero/homepage */
 .hero {
   position: relative;
   display: grid;
@@ -762,6 +766,7 @@ p {
   text-transform: uppercase;
 }
 
+/* Cards/interactions */
 .cards {
   display: grid;
   width: 100%;
@@ -964,6 +969,7 @@ p {
   border-bottom: 1px solid rgba(242, 223, 191, 0.28);
 }
 
+/* Dispatches */
 .dispatch-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
@@ -991,11 +997,6 @@ p {
   border: 1px solid rgba(242, 223, 191, 0.34);
   box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.56);
   text-decoration: none;
-}
-
-.dispatch-card:not(.interactive-panel):hover {
-  filter: contrast(1.04) saturate(1.04);
-  box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.62);
 }
 
 .dispatch-card::after {
@@ -1056,7 +1057,9 @@ p {
   font-size: 0.78rem;
 }
 
-.dispatch-card:not(a):hover {
+.dispatch-card:not(.interactive-panel):hover {
+  filter: contrast(1.04) saturate(1.04);
+  box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.62);
   transform: translateY(-6px) scale(1.015);
 }
 
@@ -1118,6 +1121,7 @@ p {
   max-width: 760px;
 }
 
+/* Generic pages */
 .page-hero,
 .callout,
 .contact-panel {
@@ -1203,6 +1207,7 @@ p {
   box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.62);
 }
 
+/* Team */
 .team-section {
   display: grid;
   grid-template-columns: minmax(220px, 0.34fr) minmax(0, 1fr);
@@ -1385,6 +1390,7 @@ dl.team-profile__meta {
   text-transform: uppercase;
 }
 
+/* Expeditions map */
 .field-sites {
   margin: 46px 0 56px;
 }
@@ -1414,7 +1420,7 @@ dl.team-profile__meta {
   width: 100%;
   aspect-ratio: 2 / 1;
   min-height: 360px;
-  overflow: hidden;
+  overflow: visible;
   background:
     radial-gradient(circle at 28% 32%, rgba(84, 197, 203, 0.24), transparent 30%),
     radial-gradient(circle at 76% 60%, rgba(215, 51, 31, 0.18), transparent 26%),
@@ -1423,31 +1429,16 @@ dl.team-profile__meta {
   box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.6);
 }
 
-.expedition-map__world {
+.expedition-map__basemap {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   z-index: 1;
   display: block;
-}
-
-.expedition-map__ocean {
-  fill: transparent;
-}
-
-.expedition-map__graticule {
-  fill: none;
-  stroke: rgba(242, 223, 191, 0.12);
-  stroke-width: 1;
-  vector-effect: non-scaling-stroke;
-}
-
-.expedition-map__land {
-  fill: rgba(84, 197, 203, 0.34);
-  stroke: rgba(242, 223, 191, 0.52);
-  stroke-width: 2;
-  vector-effect: non-scaling-stroke;
+  object-fit: fill;
+  opacity: 0.9;
+  pointer-events: none;
 }
 
 .expedition-map__marker-wrap {
@@ -1495,7 +1486,7 @@ dl.team-profile__meta {
   position: absolute;
   left: 50%;
   bottom: calc(100% + 14px);
-  z-index: 5;
+  z-index: 20;
   display: grid;
   gap: 6px;
   width: min(260px, 70vw);
@@ -1585,6 +1576,7 @@ dl.team-profile__meta {
   color: rgba(242, 223, 191, 0.7);
 }
 
+/* Responsive rules */
 @media (max-width: 1020px) {
   .hero {
     grid-template-columns: 1fr;
@@ -1774,10 +1766,6 @@ dl.team-profile__meta {
     height: 28px;
   }
 
-  .expedition-map__marker {
-    width: 28px;
-  }
-
   .expedition-map__tooltip {
     display: none;
   }
@@ -1798,167 +1786,4 @@ dl.team-profile__meta {
   .content-grid article {
     padding: 20px;
   }
-}
-
-
-
-
-
-
-
-
-/* ADDED MANUALLY FOR PROTOTYPE - NOT IN FINAL */
-/* Expedition map — hard override */
-
-.expedition-map {
-  width: 100%;
-  margin: 32px 0 48px;
-}
-
-.expedition-map__frame {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 2 / 1;
-  min-height: 420px;
-  max-height: 720px;
-  overflow: visible;
-  background:
-    radial-gradient(circle at 50% 50%, rgba(21, 149, 163, 0.18), transparent 55%),
-    linear-gradient(180deg, #071719 0%, #020707 100%);
-  border: 2px solid rgba(242, 223, 191, 0.35);
-  box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.75);
-}
-
-.expedition-map__world {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
-}
-
-.expedition-map__ocean {
-  fill: #071719;
-}
-
-.expedition-map__graticule {
-  fill: none;
-  stroke: rgba(242, 223, 191, 0.18);
-  stroke-width: 1;
-}
-
-.expedition-map__land {
-  fill: rgba(21, 149, 163, 0.42);
-  stroke: rgba(242, 223, 191, 0.35);
-  stroke-width: 2;
-}
-
-.expedition-map__marker-wrap {
-  position: absolute;
-  left: var(--x);
-  top: var(--y);
-  transform: translate(-50%, -50%);
-  z-index: 5;
-}
-
-.expedition-map__marker {
-  display: block;
-  width: 28px;
-  height: 28px;
-  padding: 0;
-  border: 2px solid var(--yellow);
-  border-radius: 50%;
-  background: rgba(239, 179, 7, 0.55);
-  box-shadow:
-    0 0 0 10px rgba(239, 179, 7, 0.16),
-    0 0 24px rgba(239, 179, 7, 0.65);
-  cursor: pointer;
-}
-
-.expedition-map__marker:hover,
-.expedition-map__marker:focus-visible {
-  background: var(--red);
-  border-color: var(--cream);
-  outline: none;
-}
-
-.expedition-map__tooltip {
-  position: absolute;
-  left: 50%;
-  bottom: calc(100% + 16px);
-  width: 280px;
-  padding: 14px;
-  background: var(--cream);
-  color: var(--ink);
-  border-left: 6px solid var(--yellow);
-  box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.65);
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 0.78rem;
-  line-height: 1.35;
-  opacity: 0;
-  pointer-events: none;
-  transform: translateX(-50%) translateY(8px);
-  transition: opacity 160ms ease, transform 160ms ease;
-}
-
-.expedition-map__tooltip strong,
-.expedition-map__tooltip span,
-.expedition-map__tooltip em {
-  display: block;
-}
-
-.expedition-map__tooltip strong {
-  font-family: "Archivo Black", Impact, sans-serif;
-  font-size: 1.1rem;
-  text-transform: uppercase;
-}
-
-.expedition-map__marker-wrap:hover .expedition-map__tooltip,
-.expedition-map__marker-wrap:focus-within .expedition-map__tooltip {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
-}
-
-.expedition-map__site-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 14px;
-  margin-top: 24px;
-}
-
-.expedition-map__site {
-  padding: 16px;
-  background: rgba(242, 223, 191, 0.08);
-  border: 1px solid rgba(242, 223, 191, 0.22);
-}
-
-.expedition-map__site h3 {
-  font-size: 1rem;
-  color: var(--yellow);
-}
-
-
-.expedition-map__frame {
-  background: red !important;
-  min-height: 500px !important;
-  border: 10px solid yellow !important;
-}
-
-.expedition-map__world {
-  background: blue !important;
-  opacity: 1 !important;
-  z-index: 10 !important;
-}
-
-.expedition-map__land {
-  fill: yellow !important;
-  stroke: white !important;
-  stroke-width: 8 !important;
-}
-
-.expedition-map__marker {
-  background: lime !important;
-  border: 5px solid white !important;
-  z-index: 999 !important;
 }
