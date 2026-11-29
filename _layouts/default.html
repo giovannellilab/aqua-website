@@ -17,10 +17,10 @@
       {{ content }}
     </main>
     {% include footer.html %}
-  <!-- AQUA consent-gated GA4 -->
+  <!-- AQUA GA4 with opt-out preferences -->
 <style>#aqua-analytics-banner{position:fixed;bottom:0;left:0;right:0;z-index:10000;background:#fff;color:#05263b;border-top:3px solid #ef6234;padding:16px;box-shadow:0 -2px 12px #0002;font:14px/1.5 system-ui,sans-serif}#aqua-analytics-banner[hidden]{display:none}#aqua-analytics-banner button,#aqua-analytics-settings{font:inherit;cursor:pointer;margin:4px;padding:8px 12px;border:1px solid #05263b;background:#fff;color:#05263b;border-radius:3px}#aqua-analytics-settings{font-size:12px}#aqua-analytics-banner p{margin:0 0 8px}</style>
-<div id="aqua-analytics-banner" hidden role="region" aria-label="Analytics preferences"><p>We use optional Google Analytics to understand how visitors use AQUA websites and improve research dissemination. If accepted, Google receives usage and device information and may use analytics cookies. No advertising features are enabled by this implementation. You can change your choice at any time using Analytics preferences. <a href="https://policies.google.com/privacy">Google privacy policy</a>.</p><button type="button" id="aqua-analytics-accept">Accept analytics</button><button type="button" id="aqua-analytics-reject">Reject analytics</button></div>
-<div style="text-align:center;padding:8px"><button type="button" id="aqua-analytics-settings">Analytics preferences</button></div>
+<div id="aqua-analytics-banner" hidden role="region" aria-label="Analytics preferences"><p>We use optional Google Analytics to understand how visitors use AQUA websites and improve research dissemination. Analytics is enabled by default. Google receives usage and device information and may use analytics cookies. You can disable analytics on both AQUA websites using the controls below. No advertising features are enabled by this implementation. You can change your choice at any time using Analytics preferences. <a href="https://policies.google.com/privacy">Google privacy policy</a>.</p><button type="button" id="aqua-analytics-accept">Enable analytics</button><button type="button" id="aqua-analytics-reject">Disable analytics</button></div>
+<div style="text-align:center;padding:8px"><button type="button" id="aqua-analytics-settings">Analytics preferences / opt out</button></div>
 <script>
 (function(){
 "use strict";
@@ -28,7 +28,7 @@ const id="G-H8KDDTGB8R", key="aqua_analytics_v1";
 const banner=document.getElementById("aqua-analytics-banner");
 let allowed=false, loaded=false;
 function read(){try{const m=document.cookie.match(/(?:^|; )aqua_analytics_v1=(accept|reject)(?:;|$)/);return m?m[1]:null;}catch(e){return null;}}
-function save(value){document.cookie=key+"="+value+"; Max-Age=15552000; Path=/; Domain=projectaqua.eu; Secure; SameSite=Lax";}
+function save(value){document.cookie=key+"="+value+"; Max-Age=34560000; Path=/; Domain=projectaqua.eu; Secure; SameSite=Lax";}
 function start(){
 allowed=true;window["ga-disable-"+id]=false;
 if(loaded)return;
@@ -39,13 +39,13 @@ window.gtag("config",id,{allow_google_signals:false,allow_ad_personalization_sig
 const script=document.createElement("script");script.async=true;script.src="https://www.googletagmanager.com/gtag/js?id="+id;document.head.appendChild(script);
 }
 function stop(){allowed=false;window["ga-disable-"+id]=true;document.cookie.split(";").forEach(function(c){const n=c.split("=")[0].trim();if(n==="_ga"||n.indexOf("_ga_")===0){["; Domain=projectaqua.eu",""].forEach(function(d){document.cookie=n+"=; Max-Age=0; Path=/"+d+"; Secure; SameSite=Lax";});}});}
-window.aquaAnalyticsEvent=function(name,params){if(allowed&&read()==="accept"&&typeof window.gtag==="function")window.gtag("event",name,params||{});};
+window.aquaAnalyticsEvent=function(name,params){if(allowed&&read()!=="reject"&&typeof window.gtag==="function")window.gtag("event",name,params||{});};
 window["ga-disable-"+id]=true;
-const choice=read();if(choice==="accept")start();else if(choice!=="reject")banner.hidden=false;
+const choice=read();if(choice!=="reject")start();else stop();
 document.getElementById("aqua-analytics-accept").addEventListener("click",function(){save("accept");if(read()==="accept")start();banner.hidden=true;});
 document.getElementById("aqua-analytics-reject").addEventListener("click",function(){save("reject");stop();banner.hidden=true;if(loaded)location.reload();});
 document.getElementById("aqua-analytics-settings").addEventListener("click",function(){banner.hidden=false;});
-window.addEventListener("focus",function(){if(read()!=="accept"&&allowed)stop();});
+window.addEventListener("focus",function(){if(read()==="reject"&&allowed)stop();else if(read()!=="reject"&&!allowed)start();});
 document.addEventListener("click",function(e){const a=e.target.closest("a[href]");if(!a)return;const href=a.getAttribute("href");if(a.hasAttribute("download")&&href.indexOf("badges/")===0)window.aquaAnalyticsEvent("badge_download",{badge_id:href});else if(a.hasAttribute("download")&&href.indexOf("logos/")===0)window.aquaAnalyticsEvent("logo_download",{asset_id:href});else if(/^https:\/\/github\.com\/giovannellilab\/Aqua(?!Brand(?:\/|$))/i.test(href))window.aquaAnalyticsEvent("software_click",{link_url:href});});
 })();
 </script>
